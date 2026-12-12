@@ -1,69 +1,98 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
+import { PageShell, Words } from "@/components/PageShell";
+import { TwoWorlds } from "@/components/TwoWorlds";
+import { RetreatIndex } from "@/components/RetreatIndex";
+import { Reviews } from "@/components/Reviews";
+import { Img } from "@/components/Img";
+import { locations, retreats, wa } from "@/data/site";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <PageShell page="home">
+      {/* 1. Hero: two worlds, one disc. Ubud and Uluwatu open from the seam that carries the logo. */}
+      <section className="frame frame--hero" aria-label="Welcome">
+        <TwoWorlds />
+      </section>
+
+      {/* 2. Retreat index */}
+      <section className="frame frame--sand" id="retreats" aria-label="Featured retreats">
+        <RetreatIndex
+          title="Featured Bali yoga retreats"
+          tabs={[
+            { key: "ubud", label: "Tattva Ubud", items: retreats.filter((r) => r.location === "ubud") },
+            { key: "uluwatu", label: "Tattva Uluwatu", items: retreats.filter((r) => r.location === "uluwatu") },
+          ]}
         />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+      </section>
+
+      {/* 4. Rituals mosaic */}
+      <section className="frame ritual" aria-label="Yoga and rituals">
+        <div className="ritual__text">
+          <Words text="Yoga, ritual and stillness" className="h2" />
+          <p className="lead" data-reveal>
+            Daily yoga, meditation and authentic Balinese healing, guided by local teachers.
           </p>
+          <div className="actions" data-reveal>
+            <Link href="/yoga-teachers" className="btn btn--line">
+              Meet our teachers
+            </Link>
+          </div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="ritual__mosaic">
+          {[
+            ["water-bless", "Balinese water purification ritual", "Water blessing"],
+            ["samadhi-shores", "Sound healing with a singing bowl", "Sound healing"],
+            ["uluwatu-wellness-retreat-bali", "Flower offerings and clay pots", "Offerings"],
+            ["healthy-food-tattva-ubud", "Healthy breakfast at Tattva Ubud", "Healthy meals"],
+            ["learn-surfing-in-bali", "Surf lesson on the beach in Uluwatu", "Surf sessions"],
+          ].map(([n, a, cap], i) => (
+            <div className="ph" key={n} data-disc>
+              <span className="ph__cap" aria-hidden="true">{cap}</span>
+              <Img name={n} alt={a} {...(i === 0 ? { w: "26vw", h: "100vh", m: "40vw", mh: "75vw" } : { w: "20vw", h: "50vh", m: "33vw", mh: "37vw" })} />
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* 5. Reviews */}
+      <section className="frame frame--ink voices" aria-label="Guest reviews">
+        <div className="voices__img">
+          <div className="drift" data-drift>
+            <Img name="tattva-bali-guest" alt="Guest relaxing by the pool at Tattva Ubud" w="50vw" h="115vh" mh="85vw" />
+          </div>
+        </div>
+        <div className="voices__body">
+          <Words text="What guests are saying" className="h2" />
+          <Reviews />
+        </div>
+      </section>
+
+      {/* 6. Visit (last section, fits on one screen with the footer) */}
+      <section className="frame visit" aria-label="Book a retreat">
+        {(["ubud", "uluwatu"] as const).map((k, i) => (
+          <div className="visit__col has-fill" key={k} style={{ order: i === 0 ? 0 : 2 }} data-stagger>
+            <div className="fill fill--top ph">
+              <Img name={k === "ubud" ? "bedroom-view-tattva-ubud" : "bedroom-view-tattva-uluwatu-bali"} alt={`Room at ${locations[k].name}`} w="32vw" h="40vh" />
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/img/${locations[k].logo}.webp`} alt="" width={72} height={72} loading="lazy" />
+            <h3 className="h3">{locations[k].name}</h3>
+            <address>{locations[k].address}</address>
+            <div className="actions">
+              <a className={`btn ${k === "ubud" ? "btn--gold" : "btn--ocean"}`} href={wa(`Hello, I would like to book ${locations[k].name}.`)} target="_blank" rel="noopener noreferrer">
+                Book {locations[k].name}
+              </a>
+              <a className="link" href={locations[k].map} target="_blank" rel="noopener noreferrer">
+                Open map
+              </a>
+            </div>
+          </div>
+        ))}
+        <div className="visit__mid" style={{ order: 1 }}>
+          <Img name="two-sacred-space-bali-wellness" alt="Balinese canang flower offering" w="36vw" h="100vh" />
+          <Words text="Two sacred spaces, one soulful journey" className="h2" />
+        </div>
+      </section>
+    </PageShell>
   );
 }

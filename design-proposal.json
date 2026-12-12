@@ -1,0 +1,13 @@
+{
+  "site": "tattvabali",
+  "industry": "retreat",
+  "style": { "primary": "#46 Tactile / Textural UI", "supporting": ["#9 Editorial / Luxury Minimalism"], "layout": ["#61 Magazine Grid Layout"], "interaction": ["#73 Morphing UI", "#71 Micro-interaction-Driven UI"] },
+  "fonts": ["Marcellus"],
+  "palette": ["#E6A400", "#0062A0", "#313131", "#FBF8F2"],
+  "hero": "full-bleed crossfading photo slideshow that opens from the logo's gold disc as an expanding circle mask, heading on a grain-gold textured plate",
+  "sections": ["disc-reveal hero", "twin destination panels with location logos", "retreat index: tabbed list driving a large image", "4px mosaic of rituals with gold-grain chips", "review quote beside guest photo", "two-address visit band + compact charcoal footer"],
+  "motifs": ["gold-leaf grain texture sampled from the logo disc", "circle masks taken from the logo disc"],
+  "components": ["DiscReveal", "RetreatIndex", "LocationSwitch", "AmenityTabs", "ReviewRotator", "GalleryTabs"],
+  "header": "non-sticky, logo left, menu right, gold reservation button",
+  "footer": "compact charcoal band, logo + links + contact"
+}

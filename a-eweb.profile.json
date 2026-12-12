@@ -1,0 +1,68 @@
+{
+  "site": "tattvabali",
+  "originalUrl": "https://tattvabali.com/",
+  "originalDomain": "tattvabali.com",
+  "siteType": "multi-page",
+  "industry": "retreat",
+  "autoDeploy": false,
+  "homePageLocked": false,
+  "fonts": {
+    "logoFont": "Marcellus (closest match to the TATTVA BALI wordmark; original Faber Sans files are letter-only subsets)",
+    "allowed": [
+      "Marcellus"
+    ],
+    "maxFamilies": 1
+  },
+  "colours": {
+    "brand": [
+      "#E6A400",
+      "#0062A0"
+    ],
+    "maxBrandColours": 2
+  },
+  "header": {
+    "behaviour": "non-sticky",
+    "navMinPx": 16
+  },
+  "layout": {
+    "maxSideMarginPx": 64,
+    "maxSectionPaddingPx": 96,
+    "maxFooterVh": 0.4,
+    "footerFitsWithLastSection": true,
+    "sectionsFitOneScreen": true,
+    "exemptSelectors": []
+  },
+  "content": {
+    "copy": "short",
+    "allowEyebrows": false,
+    "allowNumberLabels": false
+  },
+  "motion": {
+    "scrollAnimations": "rich",
+    "allowPinnedSections": false,
+    "allowCursorEffects": false,
+    "heroVideoControls": false
+  },
+  "images": {
+    "allowGeneratedImages": false
+  },
+  "design": {
+    "primary": "#46 Tactile / Textural UI",
+    "supporting": [
+      "#9 Editorial / Luxury Minimalism"
+    ],
+    "layout": [
+      "#61 Magazine Grid Layout"
+    ],
+    "interaction": [
+      "#73 Morphing UI",
+      "#71 Micro-interaction-Driven UI"
+    ]
+  },
+  "notes": [
+    "User (round 3): sections need breathing space between them; the earlier full-bleed, edge-to-edge version felt too full and clumsy. Sections keep a paper frame (~32px desktop). Inside photo groups, gaps stay 4px (the original <=5px rule).",
+    "User: no play/pause buttons, no slide numbers or counters on slideshows.",
+    "User: no small headings above sections, short copy only.",
+    "User (round 3): home hero redesigned as an innovative piece (two-worlds split hero)."
+  ]
+}
